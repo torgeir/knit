@@ -47,14 +47,30 @@
   };
 
   let removeCol = () => (state.cols--)
-  let addCol = () => (state.cols++)
+  let addCol = () => {
+    const firstPatternId = Number(Object.keys(state.patterns)[0]);
+    state.cols++;
+    for (let y = 0; y < state.rows; y++) {
+      state.mappings[`${state.cols - 1},${y}`] = firstPatternId;
+    }
+  };
   let removeRow = () => (state.rows--)
-  let addRow = () => (state.rows++)
+  let addRow = () => {
+    const firstPatternId = Number(Object.keys(state.patterns)[0]);
+    state.rows++;
+    for (let x = 0; x < state.cols; x++) {
+      state.mappings[`${x},${state.rows - 1}`] = firstPatternId;
+    }
+  };
 
   let addColLeft = () => {
+    const firstPatternId = Number(Object.keys(state.patterns)[0]);
     state.cols++;
     state.mappings = shiftCoords(state.mappings, 'x', 1);
     state.selected = shiftCoords(state.selected, 'x', 1);
+    for (let y = 0; y < state.rows; y++) {
+      state.mappings[`0,${y}`] = firstPatternId;
+    }
   };
   let removeColLeft = () => {
     if (state.cols <= 1) return;
@@ -63,9 +79,13 @@
     state.selected = shiftCoords(state.selected, 'x', -1);
   };
   let addRowTop = () => {
+    const firstPatternId = Number(Object.keys(state.patterns)[0]);
     state.rows++;
     state.mappings = shiftCoords(state.mappings, 'y', 1);
     state.selected = shiftCoords(state.selected, 'y', 1);
+    for (let x = 0; x < state.cols; x++) {
+      state.mappings[`${x},0`] = firstPatternId;
+    }
   };
   let removeRowTop = () => {
     if (state.rows <= 1) return;
