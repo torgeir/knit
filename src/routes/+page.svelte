@@ -5,7 +5,15 @@
   import { serializeState, deserializeState } from '$lib/hashState'
  
   const array = n => Array(n).fill().map((_, idx) => idx)
+
+  // new patterns always appear last
   let _id = $state(0)
+  $effect(() => {
+    const maxPatternId = Math.max(...Object.keys(state.patterns).map(Number));
+    if (_id <= maxPatternId) {
+      _id = maxPatternId + 1;
+    }
+  })
   let id = () => {
       return _id++;
   }
@@ -13,7 +21,6 @@
   const initialState = typeof window !== 'undefined'
     ? deserializeState(window.location.hash)
     : null;
-
   let state = $state(initialState || {"rows":5,"cols":5,"selectedPattern":4,"patterns":{"2":"#241f31","3":"#ff0066","4":"#241fe0"},"mappings":{"1,2":3,"2,3":4,"0,0":2,"1,0":2,"2,0":2,"3,0":2,"4,0":2,"4,1":2,"3,1":2,"1,1":2,"0,1":2,"0,2":2,"2,2":2,"2,1":2,"4,2":2,"3,2":2,"4,4":2,"3,4":2,"4,3":2,"3,3":2,"1,3":2,"2,4":2,"1,4":2,"0,4":2,"0,3":2},"selected":{"2,3":true,"0,1":false}});
 
   let rows = $derived.by(() => array(state.rows));
@@ -48,14 +55,13 @@
       state.mappings[`${x},${state.rows - 1}`] = firstPatternId;
     }
   };
-
   let addColLeft = () => {
     const firstPatternId = Number(Object.keys(state.patterns)[0]);
     state.cols++;
     state.mappings = shiftCoords(state.mappings, 'x', 1);
     state.selected = shiftCoords(state.selected, 'x', 1);
     for (let y = 0; y < state.rows; y++) {
-      state.mappings[`0,${y}`] = firstPatternId;
+      state.mappings[[0,y]] = firstPatternId;
     }
   };
   let removeColLeft = () => {
@@ -70,7 +76,7 @@
     state.mappings = shiftCoords(state.mappings, 'y', 1);
     state.selected = shiftCoords(state.selected, 'y', 1);
     for (let x = 0; x < state.cols; x++) {
-      state.mappings[`${x},0`] = firstPatternId;
+      state.mappings[[x,0]] = firstPatternId;
     }
   };
   let removeRowTop = () => {
@@ -182,9 +188,12 @@
           })
   };
   let patternDeleted = (id) => {
+      const firstPatternId = Number(Object.keys(state.patterns)[0]);
+      if (Number(id) === firstPatternId) return;
       delete state.patterns[id];
   }
 
+  // pass state to css
   let rootEl;
   $effect(() => {
     if (!rootEl) { return }
@@ -193,6 +202,7 @@
     rootEl.style.setProperty("--cell-size", "3rem");
   })
 
+  // push state to url
   $effect(() => {
     if (typeof window === 'undefined') return;
     const hash = serializeState(state);
@@ -201,6 +211,7 @@
     }
   })
 
+  // update state based on url
   $effect(() => {
     if (typeof window === 'undefined') return;
 
@@ -215,9 +226,7 @@
     return () => window.removeEventListener('hashchange', handleHashChange);
   })
 
-  let wrapClicked = () => {
-      clearSelected();
-  };
+  let wrapClicked = () => clearSelected();
 </script>
 
 <style>
