@@ -349,5 +349,4 @@
     {/each}
   </div>
 
-  <pre class="debug">{stateJson}</pre>
 </div>
