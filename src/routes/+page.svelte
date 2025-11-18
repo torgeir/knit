@@ -16,7 +16,7 @@
   let state = $state(initialState || {
       rows: 10,
       cols: 5,
-      selectedPattern: 0,
+      selectedPattern: 1,
       patterns: {
           [id()]: "#f06",
           [id()]: "#06f"
