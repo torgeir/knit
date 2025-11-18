@@ -116,7 +116,7 @@
     const randomHex = () => '#' + Math.floor(Math.random() * 0xFFFFFF).toString(16).padStart(6, '0');
     const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
-    const rows = randomInt(5, 20);
+    const rows = randomInt(5, 10);
     const cols = randomInt(3, 10);
 
     const patternIds = [id(), id(), id()];
