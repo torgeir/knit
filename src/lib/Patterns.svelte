@@ -18,6 +18,7 @@
 
 <style>
  .patterns {
+     margin-top: 4rem;
      text-align: center;
  }
  .selected {

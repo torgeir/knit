@@ -228,7 +228,7 @@
      text-align: center;
  }
  .grid-wrap {
-     margin-top: 2rem;
+     margin-top: 4rem;
      text-align: center;
  }
  button {
@@ -283,7 +283,7 @@
    align-items: center;
  }
  .preview {
-   margin-top: 2rem;
+   margin-top: 4rem;
    display: grid;
    place-items: center;
  }
@@ -294,6 +294,12 @@
      bind:this={rootEl}>
   <div>
 
+    <div class="buttons">
+        <button class="action-button" onclick={clear} style="width: 3rem">clear</button>
+        <button class="action-button" onclick={share} style="width: 3rem">share</button>
+        <button class="action-button" onclick={randomize} style="width: 4rem">random</button>
+    </div>
+
     <Patterns
         selected={state.selectedPattern}
         patterns={state.patterns}
@@ -303,11 +309,6 @@
         ondelete={patternDeleted}
     />
 
-    <div class="buttons">
-        <button class="action-button" onclick={clear} style="width: 3rem">clear</button>
-        <button class="action-button" onclick={share} style="width: 3rem">share</button>
-        <button class="action-button" onclick={randomize} style="width: 4rem">random</button>
-    </div>
     <div class="grid-wrap">
         <div class="grid">
             <div class="buttons grid-top">
