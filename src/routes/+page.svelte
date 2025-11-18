@@ -200,6 +200,20 @@
     }
   })
 
+  $effect(() => {
+    if (typeof window === 'undefined') return;
+
+    const handleHashChange = () => {
+      const newState = deserializeState(window.location.hash);
+      if (newState) {
+        Object.assign(state, newState);
+      }
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  })
+
   let wrapClicked = () => {
       clearSelected();
   };
