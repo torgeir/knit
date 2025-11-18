@@ -86,8 +86,62 @@
   };
   let jsonString = (o) => JSON.stringify(o, null, 2);
   let stateJson = $derived.by(() => jsonString(state));
-  let clear = () => Object.keys(state.mappings).forEach(k => (delete state.mappings[k]));
+  let clear = () => {
+    const firstPatternId = Number(Object.keys(state.patterns)[0]);
+    state.mappings = {};
+    for (let x = 0; x < state.cols; x++) {
+      for (let y = 0; y < state.rows; y++) {
+        state.mappings[`${x},${y}`] = firstPatternId;
+      }
+    }
+  };
   let clearSelected = () => Object.keys(state.selected).forEach(k => (delete state.selected[k]));
+  let share = async () => {
+    if (typeof window === 'undefined') return;
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+    } catch (e) {
+      console.error('Failed to copy to clipboard:', e);
+    }
+  };
+
+  let randomize = () => {
+    const randomDarkHex = () => '#' + Math.floor(Math.random() * 0x666666).toString(16).padStart(6, '0');
+    const randomHex = () => '#' + Math.floor(Math.random() * 0xFFFFFF).toString(16).padStart(6, '0');
+    const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+    const rows = randomInt(5, 20);
+    const cols = randomInt(3, 10);
+
+    const patternIds = [id(), id(), id()];
+    state.patterns = {
+      [patternIds[0]]: randomDarkHex(),
+      [patternIds[1]]: randomHex(),
+      [patternIds[2]]: randomHex()
+    };
+
+    state.rows = rows;
+    state.cols = cols;
+    state.selected = {};
+    state.mappings = {};
+
+    for (let x = 0; x < cols; x++) {
+      for (let y = 0; y < rows; y++) {
+        state.mappings[`${x},${y}`] = patternIds[0];
+      }
+    }
+
+    for (let x = 0; x < cols; x++) {
+      for (let y = 0; y < rows; y++) {
+        if (Math.random() > 0.5) {
+          const randomPatternId = patternIds[randomInt(1, patternIds.length - 1)];
+          state.mappings[`${x},${y}`] = randomPatternId;
+        }
+      }
+    }
+
+    state.selectedPattern = patternIds[0];
+  };
 
   let patternClicked = (id) => {
       console.log("onclick", id);
@@ -235,7 +289,9 @@
     />
 
     <div class="buttons">
-        <button class="action-button" onclick={clear}>clr</button>
+        <button class="action-button" onclick={clear} style="width: 3rem">clear</button>
+        <button class="action-button" onclick={share} style="width: 3rem">share</button>
+        <button class="action-button" onclick={randomize} style="width: 4rem">random</button>
     </div>
     <div class="grid-wrap">
         <div class="grid">
