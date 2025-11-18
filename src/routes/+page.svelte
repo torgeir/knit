@@ -13,22 +13,7 @@
     ? deserializeState(window.location.hash)
     : null;
 
-  let state = $state(initialState || {
-      rows: 5,
-      cols: 5,
-      selectedPattern: 1,
-      patterns: {
-          [id()]: "#f06",
-          [id()]: "#06f"
-      },
-      mappings: {
-        "1,2": 0,
-        "2,3": 1
-      },
-      selected: {
-        "1,2": true
-      },
-  });
+  let state = $state(initialState || {"rows":5,"cols":5,"selectedPattern":4,"patterns":{"2":"#241f31","3":"#ff0066","4":"#241fe0"},"mappings":{"1,2":3,"2,3":4,"0,0":2,"1,0":2,"2,0":2,"3,0":2,"4,0":2,"4,1":2,"3,1":2,"1,1":2,"0,1":2,"0,2":2,"2,2":2,"2,1":2,"4,2":2,"3,2":2,"4,4":2,"3,4":2,"4,3":2,"3,3":2,"1,3":2,"2,4":2,"1,4":2,"0,4":2,"0,3":2},"selected":{"2,3":true,"0,1":false}});
 
   let rows = $derived.by(() => array(state.rows));
   let cols = $derived.by(() => array(state.cols));
