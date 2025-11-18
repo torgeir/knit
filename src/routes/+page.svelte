@@ -81,7 +81,8 @@
           state.mappings[xy] = state.selectedPattern;
       }
       else {
-          delete state.mappings[xy];
+          const firstPatternId = Number(Object.keys(state.patterns)[0]);
+          state.mappings[xy] = firstPatternId;
       }
   };
   let jsonString = (o) => JSON.stringify(o, null, 2);
