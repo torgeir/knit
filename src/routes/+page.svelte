@@ -158,18 +158,23 @@
  .buttons {
      text-align: center;
  }
+ .grid-wrap {
+     margin-top: 2rem;
+     text-align: center;
+ }
  button {
    height: 2rem;
    width: 2rem;
  }
  .grid {
-   display: grid;
-   grid-template-columns: 2rem 1fr 2rem;
-   grid-template-rows: 2rem 1fr 2rem;
+   display: inline-grid;
+   grid-template-columns: auto auto auto;
+   grid-template-rows: auto auto auto;
    grid-template-areas:
        ". top ."
        "left center right"
        ". bottom .";
+   gap: 0;
  }
  .cells {
    display: grid;
@@ -180,8 +185,7 @@
  }
  .grid-center {
    grid-area: center;
-   justify-content: center;
-   display: grid;
+   display: inline-grid;
  }
  .grid-top {
    grid-area: top;
@@ -233,31 +237,33 @@
     <div class="buttons">
         <button class="action-button" onclick={clear}>clr</button>
     </div>
-    <div class="grid">
-        <div class="buttons grid-top">
-            <button onclick={removeRowTop}>-</button>
-            <button onclick={addRowTop}>+</button>
-        </div>
-        <div class="buttons grid-left">
-            <button onclick={removeColLeft}>-</button>
-            <button onclick={addColLeft}>+</button>
-        </div>
-        <div class="cells grid-center">
-            <Cells
-                rows={rows}
-                cols={cols}
-                colorFn={(xy) => colorAt(xy)}
-                selectedFn={(xy) => selectedAt(xy)}
-                toggleFn={(xy) => toggleAt(xy)}
-                />
-        </div>
-        <div class="buttons grid-right">
-            <button onclick={removeCol}>-</button>
-            <button onclick={addCol}>+</button>
-        </div>
-        <div class="buttons grid-bottom">
-            <button onclick={removeRow}>-</button>
-            <button onclick={addRow}>+</button>
+    <div class="grid-wrap">
+        <div class="grid">
+            <div class="buttons grid-top">
+                <button onclick={removeRowTop}>-</button>
+                <button onclick={addRowTop}>+</button>
+            </div>
+            <div class="buttons grid-left">
+                <button onclick={removeColLeft}>-</button>
+                <button onclick={addColLeft}>+</button>
+            </div>
+            <div class="cells grid-center">
+                <Cells
+                    rows={rows}
+                    cols={cols}
+                    colorFn={(xy) => colorAt(xy)}
+                    selectedFn={(xy) => selectedAt(xy)}
+                    toggleFn={(xy) => toggleAt(xy)}
+                    />
+            </div>
+            <div class="buttons grid-right">
+                <button onclick={removeCol}>-</button>
+                <button onclick={addCol}>+</button>
+            </div>
+            <div class="buttons grid-bottom">
+                <button onclick={removeRow}>-</button>
+                <button onclick={addRow}>+</button>
+            </div>
         </div>
     </div>
   </div>
