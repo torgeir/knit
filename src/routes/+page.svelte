@@ -14,7 +14,7 @@
     : null;
 
   let state = $state(initialState || {
-      rows: 10,
+      rows: 5,
       cols: 5,
       selectedPattern: 1,
       patterns: {
@@ -112,7 +112,7 @@
     state.mappings = {};
     for (let x = 0; x < state.cols; x++) {
       for (let y = 0; y < state.rows; y++) {
-        state.mappings[`${x},${y}`] = firstPatternId;
+        state.mappings[[x,y]] = firstPatternId;
       }
     }
   };
@@ -148,7 +148,7 @@
 
     for (let x = 0; x < cols; x++) {
       for (let y = 0; y < rows; y++) {
-        state.mappings[`${x},${y}`] = patternIds[0];
+        state.mappings[[x,y]] = patternIds[0];
       }
     }
 
@@ -156,7 +156,7 @@
       for (let y = 0; y < rows; y++) {
         if (Math.random() > 0.5) {
           const randomPatternId = patternIds[randomInt(1, patternIds.length - 1)];
-          state.mappings[`${x},${y}`] = randomPatternId;
+          state.mappings[[x,y]] = randomPatternId;
         }
       }
     }
@@ -241,19 +241,17 @@
 </script>
 
 <style>
- .debug {
-   color: #333;
- }
  .buttons {
-     text-align: center;
- }
- .grid-wrap {
-     margin-top: 4rem;
-     text-align: center;
+   text-align: center;
  }
  button {
    height: 2rem;
    width: 2rem;
+ }
+
+ .grid-wrap {
+   margin-top: 4rem;
+   text-align: center;
  }
  .grid {
    display: inline-grid;
@@ -265,6 +263,7 @@
        ". bottom .";
    gap: 0;
  }
+
  .cells {
    display: grid;
    grid-template-rows: repeat(var(--rows), 1fr);
@@ -272,6 +271,7 @@
    gap: 1px;
    border-top: 1px solid black;
  }
+
  .grid-center {
    grid-area: center;
    display: inline-grid;
@@ -302,6 +302,7 @@
    justify-content: center;
    align-items: center;
  }
+ 
  .preview {
    margin-top: 4rem;
    display: grid;
@@ -310,6 +311,7 @@
 </style>
 
 <div class="wrap"
+     role="presentation"
      onclick={wrapClicked}
      bind:this={rootEl}>
   <div>
