@@ -1,6 +1,6 @@
 <script lang="ts">
-  let { selected, onclick, color } = $props(); 
-  let selectedClass = $derived.by(() => 
+  let { selected, onclick, color, interactive = true } = $props();
+  let selectedClass = $derived.by(() =>
       selected ? "selected" : ""
   )
 </script>
@@ -18,9 +18,16 @@
  }
 </style>
 
-<button 
+{#if interactive}
+<button
    title="a cell representing a color in the pattern"
    class="cell {selectedClass}"
    style="background-color: {color}"
    onclick={onclick}>
 </button>
+{:else}
+<div
+   class="cell"
+   style="background-color: {color}">
+</div>
+{/if}

@@ -5,8 +5,9 @@
     rows,
     colorFn,
     toggleFn,
-    selectedFn
-  } = $props(); 
+    selectedFn,
+    interactive = true
+  } = $props();
 </script>
 
 <style>
@@ -19,6 +20,7 @@
             y={y}
             color={colorFn && colorFn([x, y])}
             selected={selectedFn && selectedFn([x, y])}
+            interactive={interactive}
             onclick={(e) => {
               toggleFn && toggleFn([x, y]);
               e.stopPropagation();

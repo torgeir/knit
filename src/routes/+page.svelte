@@ -1,6 +1,7 @@
 <script lang="ts">
   import Cells from '$lib/Cells.svelte'
   import Patterns from '$lib/Patterns.svelte'
+  import Preview from '$lib/Preview.svelte'
   import { serializeState, deserializeState } from '$lib/hashState'
  
   const array = n => Array(n).fill().map((_, idx) => idx)
@@ -192,12 +193,6 @@
     rootEl.style.setProperty("--cell-size", "3rem");
   })
 
-  let previewEl;
-  $effect(() => {
-    if (!previewEl) { return }
-    previewEl.style.setProperty("--cell-size", ".5rem");
-  })
-
   $effect(() => {
     if (typeof window === 'undefined') return;
     const hash = serializeState(state);
@@ -287,12 +282,7 @@
    justify-content: center;
    align-items: center;
  }
- 
- .preview {
-   margin-top: 4rem;
-   display: grid;
-   place-items: center;
- }
+
 </style>
 
 <div class="wrap"
@@ -347,14 +337,6 @@
     </div>
   </div>
 
-  <div class="preview" bind:this={previewEl}>
-    {#each Array(8) as n}
-    <div class="cells">
-        {#each Array(20) as n}
-            <Cells rows={rows} cols={cols} colorFn={(xy) => colorAt(xy)} />
-        {/each}
-    </div>
-    {/each}
-  </div>
+  <Preview rows={rows} cols={cols} colorFn={colorAt} />
 
 </div>
