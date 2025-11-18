@@ -1,6 +1,7 @@
 <script lang="ts">
   import Cells from '$lib/Cells.svelte'
   import Patterns from '$lib/Patterns.svelte'
+  import { serializeState, deserializeState } from '$lib/hashState'
  
   const array = n => Array(n).fill().map((_, idx) => idx)
   let _id = $state(0)
@@ -8,7 +9,11 @@
       return _id++;
   }
  
-  let state = $state({
+  const initialState = typeof window !== 'undefined'
+    ? deserializeState(window.location.hash)
+    : null;
+
+  let state = $state(initialState || {
       rows: 10,
       cols: 5,
       selectedPattern: 0,
@@ -94,6 +99,14 @@
   $effect(() => {
     if (!previewEl) { return }
     previewEl.style.setProperty("--cell-size", ".5rem");
+  })
+
+  $effect(() => {
+    if (typeof window === 'undefined') return;
+    const hash = serializeState(state);
+    if (hash) {
+      window.location.hash = '#/' + hash;
+    }
   })
 
   let wrapClicked = () => {
