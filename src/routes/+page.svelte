@@ -32,10 +32,47 @@
 
   let rows = $derived.by(() => array(state.rows));
   let cols = $derived.by(() => array(state.cols));
+
+  let shiftCoords = (obj, axis, delta) => {
+    const shifted = {};
+    for (const [key, value] of Object.entries(obj)) {
+      const [x, y] = key.split(',').map(Number);
+      const newX = axis === 'x' ? x + delta : x;
+      const newY = axis === 'y' ? y + delta : y;
+      if (newX >= 0 && newY >= 0) {
+        shifted[`${newX},${newY}`] = value;
+      }
+    }
+    return shifted;
+  };
+
   let removeCol = () => (state.cols--)
   let addCol = () => (state.cols++)
   let removeRow = () => (state.rows--)
   let addRow = () => (state.rows++)
+
+  let addColLeft = () => {
+    state.cols++;
+    state.mappings = shiftCoords(state.mappings, 'x', 1);
+    state.selected = shiftCoords(state.selected, 'x', 1);
+  };
+  let removeColLeft = () => {
+    if (state.cols <= 1) return;
+    state.cols--;
+    state.mappings = shiftCoords(state.mappings, 'x', -1);
+    state.selected = shiftCoords(state.selected, 'x', -1);
+  };
+  let addRowTop = () => {
+    state.rows++;
+    state.mappings = shiftCoords(state.mappings, 'y', 1);
+    state.selected = shiftCoords(state.selected, 'y', 1);
+  };
+  let removeRowTop = () => {
+    if (state.rows <= 1) return;
+    state.rows--;
+    state.mappings = shiftCoords(state.mappings, 'y', -1);
+    state.selected = shiftCoords(state.selected, 'y', -1);
+  }
   let colorAt = (xy) => state.patterns[state.mappings[xy]];
   let selectedAt = (xy) => Boolean(state.selected[xy]);
   let toggleAt = (xy) => {
@@ -127,11 +164,12 @@
  }
  .grid {
    display: grid;
-   grid-template-columns: 1fr 2rem;
-   grid-template-rows: 1fr 2rem;
+   grid-template-columns: 2rem 1fr 2rem;
+   grid-template-rows: 2rem 1fr 2rem;
    grid-template-areas:
-       "content colmenu"
-       "rowmenu rowmenu";
+       ". top ."
+       "left center right"
+       ". bottom .";
  }
  .cells {
    display: grid;
@@ -140,21 +178,36 @@
    gap: 1px;
    border-top: 1px solid black;
  }
- .grid-content {
-   grid-area: content;
+ .grid-center {
+   grid-area: center;
    justify-content: center;
-
    display: grid;
  }
- .grid-colmenu {
-   grid-area: colmenu;
- }
- .grid-rowmenu {
-   grid-area: rowmenu;
-
-   display: grid;
-   grid-auto-flow: column;
+ .grid-top {
+   grid-area: top;
+   display: flex;
    justify-content: center;
+   align-items: center;
+ }
+ .grid-left {
+   grid-area: left;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+ }
+ .grid-right {
+   grid-area: right;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+ }
+ .grid-bottom {
+   grid-area: bottom;
+   display: flex;
+   justify-content: center;
+   align-items: center;
  }
  .preview {
    margin-top: 2rem;
@@ -181,7 +234,15 @@
         <button class="action-button" onclick={clear}>clr</button>
     </div>
     <div class="grid">
-        <div class="cells grid-content">
+        <div class="buttons grid-top">
+            <button onclick={removeRowTop}>-</button>
+            <button onclick={addRowTop}>+</button>
+        </div>
+        <div class="buttons grid-left">
+            <button onclick={removeColLeft}>-</button>
+            <button onclick={addColLeft}>+</button>
+        </div>
+        <div class="cells grid-center">
             <Cells
                 rows={rows}
                 cols={cols}
@@ -190,11 +251,13 @@
                 toggleFn={(xy) => toggleAt(xy)}
                 />
         </div>
-        <div class="buttons">
-            <button class="action-button" onclick={removeCol}>-</button><button class="action-button" onclick={addCol}>+</button>
+        <div class="buttons grid-right">
+            <button onclick={removeCol}>-</button>
+            <button onclick={addCol}>+</button>
         </div>
-        <div class="buttons">
-            <button class="action-button" onclick={removeRow}>-</button><button class="action-button" onclick={addRow}>+</button>
+        <div class="buttons grid-bottom">
+            <button onclick={removeRow}>-</button>
+            <button onclick={addRow}>+</button>
         </div>
     </div>
   </div>
